@@ -73,8 +73,8 @@ dependencies {
     implementation("org.springframework.boot", "spring-boot-starter-actuator")
     implementation("org.springframework.boot", "spring-boot-starter-data-jpa")
     implementation("org.springframework.boot", "spring-boot-starter-web")
-    implementation("org.springframework.boot", "spring-boot-starter-liquibase")
     implementation("org.springframework.boot", "spring-boot-starter-validation")
+    implementation("org.postgresql", "postgresql", retrieve("postgresqlVersion"))
 
     // ======= IMPLEMENTATION DEPENDENCIES =======
     // Open API documentation generation.

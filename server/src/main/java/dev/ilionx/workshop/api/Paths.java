@@ -48,6 +48,10 @@ public final class Paths {
     public static final String PETS = BASE_PATH + "/pets";
     public static final String PET_BY_ID = PETS + ID_PART;
 
+    // Items (global)
+    public static final String ITEMS = BASE_PATH + "/cart";
+
+
     // Pet Type
     public static final String PET_TYPES = BASE_PATH + "/pet-types";
     public static final String PET_TYPE_BY_ID = PET_TYPES + ID_PART;

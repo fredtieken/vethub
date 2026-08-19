@@ -46,7 +46,7 @@ springdoc:
 
 # ======= SPRING CONFIGURATION =======
 spring:
-  profiles.active: ${SPRING_PROFILES_ACTIVE:dev}
+  profiles.active: ${SPRING_PROFILES_ACTIVE:postgres}
   main:
     banner-mode: off
     allow-bean-definition-overriding: true
@@ -54,10 +54,6 @@ spring:
 
   threads:
     virtual.enabled: true
-
-  liquibase:
-    enabled: true
-    contexts: prd
 
   datasource:
     hikari:
@@ -77,6 +73,8 @@ spring:
 
   jpa:
     open-in-view: false
+    hibernate:
+      ddl-auto: create
     properties:
       hibernate:
         id.optimizer.pooled.preferred: pooled-lo
