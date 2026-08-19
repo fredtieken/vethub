@@ -1,0 +1,338 @@
+### ============================================================================
+### VetHub API Test Collection
+### ============================================================================
+### Built-in HTTP Client for IntelliJ IDEA
+### To use: Click green ▶️ button on any request to test
+### Environment: Select "dev", "staging", or "owner" in top-right dropdown
+### ============================================================================
+
+### ============================================================================
+### AUTHENTICATION ENDPOINTS
+### ============================================================================
+
+### 1️⃣ Login as Admin (Get JWT Token)
+### Click here and run to get token, then copy token to next requests
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password123"
+}
+
+> {%
+// Store token for next requests (copy from response)
+client.global.set("token", response.body.token);
+console.log("✅ Token stored: " + response.body.token.substring(0, 20) + "...");
+%}
+
+###
+
+### 2️⃣ Login as Veterinarian
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "vet",
+  "password": "password456"
+}
+
+> {%
+client.global.set("token", response.body.token);
+console.log("✅ Vet token stored");
+%}
+
+###
+
+### 3️⃣ Login as Pet Owner
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "password789"
+}
+
+> {%
+client.global.set("token", response.body.token);
+console.log("✅ Owner token stored");
+%}
+
+###
+
+### ============================================================================
+### PET TYPES ENDPOINTS
+### ============================================================================
+
+### 4️⃣ List All Pet Types (Requires Authentication)
+GET {{baseUrl}}/api/v1/pet-types
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 5️⃣ Create New Pet Type (Admin Only)
+POST {{baseUrl}}/api/v1/pet-types
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Rabbit"
+}
+
+###
+
+### ============================================================================
+### SPECIALTIES ENDPOINTS
+### ============================================================================
+
+### 6️⃣ List All Specialties
+GET {{baseUrl}}/api/v1/specialties
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 7️⃣ Create New Specialty (Admin Only)
+POST {{baseUrl}}/api/v1/specialties
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Ophthalmology"
+}
+
+###
+
+### ============================================================================
+### VETERINARIANS ENDPOINTS
+### ============================================================================
+
+### 8️⃣ List All Veterinarians (VET, ADMIN)
+GET {{baseUrl}}/api/v1/vets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 9️⃣ Get Veterinarian by ID
+GET {{baseUrl}}/api/v1/vets/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 🔟 Create New Veterinarian (Admin Only)
+POST {{baseUrl}}/api/v1/vets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Smith"
+}
+
+###
+
+### ============================================================================
+### OWNERS ENDPOINTS
+### ============================================================================
+
+### 1️⃣1️⃣ List All Pet Owners
+GET {{baseUrl}}/api/v1/owners
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 1️⃣2️⃣ Get Owner by ID
+GET {{baseUrl}}/api/v1/owners/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 1️⃣3️⃣ Create New Owner
+POST {{baseUrl}}/api/v1/owners
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "address": "123 Main St",
+  "city": "Boston",
+  "telephone": "6175551234"
+}
+
+###
+
+### 1️⃣4️⃣ Update Owner (Partial Update)
+PATCH {{baseUrl}}/api/v1/owners/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "telephone": "6175559999"
+}
+
+###
+
+### ============================================================================
+### PETS ENDPOINTS
+### ============================================================================
+
+### 1️⃣5️⃣ List All Pets
+GET {{baseUrl}}/api/v1/pets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 1️⃣6️⃣ Get Pet by ID
+GET {{baseUrl}}/api/v1/pets/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 1️⃣7️⃣ Create New Pet (OWNER, ADMIN)
+POST {{baseUrl}}/api/v1/pets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Whiskers",
+  "birthDate": "2021-03-15",
+  "typeId": 1,
+  "ownerId": 1
+}
+
+###
+
+### 1️⃣8️⃣ Update Pet
+PUT {{baseUrl}}/api/v1/pets/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Whiskers Updated",
+  "birthDate": "2021-03-15",
+  "typeId": 1,
+  "ownerId": 1
+}
+
+###
+
+### 1️⃣9️⃣ Delete Pet (Admin Only)
+DELETE {{baseUrl}}/api/v1/pets/1
+Authorization: Bearer {{token}}
+
+###
+
+### ============================================================================
+### VISITS ENDPOINTS
+### ============================================================================
+
+### 2️⃣0️⃣ List All Visits
+GET {{baseUrl}}/api/v1/visits
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 2️⃣1️⃣ Get Visit by ID
+GET {{baseUrl}}/api/v1/visits/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+###
+
+### 2️⃣2️⃣ Create New Visit (VET, ADMIN)
+POST {{baseUrl}}/api/v1/visits
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "date": "2026-09-15",
+  "description": "Annual checkup and vaccinations"
+}
+
+###
+
+### 2️⃣3️⃣ Update Visit
+PUT {{baseUrl}}/api/v1/visits/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "date": "2026-09-20",
+  "description": "Updated: Annual checkup and vaccinations"
+}
+
+###
+
+### 2️⃣4️⃣ Delete Visit (VET, ADMIN)
+DELETE {{baseUrl}}/api/v1/visits/1
+Authorization: Bearer {{token}}
+
+###
+
+### ============================================================================
+### ERROR SCENARIOS (Testing)
+### ============================================================================
+
+### ❌ Test: Missing Token (Should return 401)
+GET {{baseUrl}}/api/v1/vets
+Content-Type: application/json
+
+###
+
+### ❌ Test: Invalid Token (Should return 401)
+GET {{baseUrl}}/api/v1/vets
+Authorization: Bearer invalid_token_here
+Content-Type: application/json
+
+###
+
+### ❌ Test: Wrong Credentials (Should return 401)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "invalid_user",
+  "password": "wrong_password"
+}
+
+###
+
+### ❌ Test: Insufficient Permissions (Should return 403)
+### (Login as owner first, then try to create vet - requires ADMIN)
+POST {{baseUrl}}/api/v1/vets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Unauthorized",
+  "lastName": "User"
+}
+
+###
+
+### ============================================================================
+### HEALTH CHECK
+### ============================================================================
+
+### ✅ Health Check (No Authentication Required)
+GET {{baseUrl}}/api/v1/public/actuator/health
+Content-Type: application/json
+
+###
+
+### ✅ API Info (No Authentication Required)
+GET {{baseUrl}}/api/v1/public/actuator/info
+Content-Type: application/json
+
+###
