@@ -92,6 +92,14 @@ dependencies {
     // LogstashEncoder is used to encode log messages in logstash format
     implementation("net.logstash.logback", "logstash-logback-encoder", retrieve("logstashEncoderVersion"))
 
+    // JWT for authentication tokens
+    implementation("io.jsonwebtoken", "jjwt-api", retrieve("jwtVersion"))
+    runtimeOnly("io.jsonwebtoken", "jjwt-impl", retrieve("jwtVersion"))
+    runtimeOnly("io.jsonwebtoken", "jjwt-jackson", retrieve("jwtVersion"))
+
+    // Spring Security
+    implementation("org.springframework.boot", "spring-boot-starter-security")
+
     // ======= TEST DEPENDENCIES =======
     testImplementation("org.springframework.boot", "spring-boot-test")
     testImplementation("org.springframework.security", "spring-security-test", retrieve("springSecurityTestVersion"))

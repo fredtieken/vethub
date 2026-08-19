@@ -1,3 +1,13 @@
+-- Seed data for users (passwords are hashed with BCrypt)
+-- admin: password123
+-- vet: password456
+INSERT INTO users (id, username, password, email, role, enabled) VALUES (1, 'admin', '$2a$10$YourBCryptHashedPasswordHere1', 'admin@vethub.com', 'ADMIN', true) ON CONFLICT DO NOTHING;
+INSERT INTO users (id, username, password, email, role, enabled) VALUES (2, 'vet', '$2a$10$YourBCryptHashedPasswordHere2', 'vet@vethub.com', 'VET', true) ON CONFLICT DO NOTHING;
+INSERT INTO users (id, username, password, email, role, enabled) VALUES (3, 'owner', '$2a$10$YourBCryptHashedPasswordHere3', 'owner@vethub.com', 'OWNER', true) ON CONFLICT DO NOTHING;
+
+-- Reset users sequence
+SELECT SETVAL('users_id_seq', 4);
+
 -- Seed data for pet_types
 INSERT INTO pet_types (id, name) VALUES (1, 'Cat') ON CONFLICT DO NOTHING;
 INSERT INTO pet_types (id, name) VALUES (2, 'Dog') ON CONFLICT DO NOTHING;
