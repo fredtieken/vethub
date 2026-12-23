@@ -4,3 +4,30 @@ spring:
       name: user
       password: password
 
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:postgresql://localhost:5432/vethub_db}
+    username: ${DATASOURCE_USERNAME:postgres}
+    password: ${DATASOURCE_PASSWORD:Ibfehvn#13}
+    driverClassName: org.postgresql.Driver
+    hikari:
+      poolName: ${DATASOURCE_HIKARI_POOL_NAME:vethub_pool}
+      minimumIdle: ${DATASOURCE_HIKARI_MINIMUM_IDLE:5}
+      maximumPoolSize: ${DATASOURCE_HIKARI_MAX_POOL_SIZE:20}
+      maxLifetime: ${DATASOURCE_HIKARI_MAX_LIFETIME:1800000}
+      connectionTimeout: ${DATASOURCE_HIKARI_CONNECTION_TIMEOUT:30000}
+      validationTimeout: ${DATASOURCE_HIKARI_VALIDATION_TIMEOUT:5000}
+      idleTimeout: ${DATASOURCE_HIKARI_IDLE_TIMEOUT:600000}
+      keepaliveTime: ${DATASOURCE_HIKARI_KEEPALIVE_TIME:0}
+      registerMbeans: ${DATASOURCE_HIKARI_REGISTER_MBEANS:true}
+      auto-commit: true
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: create
+    defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql

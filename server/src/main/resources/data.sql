@@ -1,9 +1,10 @@
--- Seed data for users (passwords are hashed with BCrypt)
+-- Seed data for users (passwords are hashed with BCrypt - Java $2a$ format)
 -- admin: password123
 -- vet: password456
-INSERT INTO users (id, username, password, email, role, enabled) VALUES (1, 'admin', '$2a$10$YourBCryptHashedPasswordHere1', 'admin@vethub.com', 'ADMIN', true) ON CONFLICT DO NOTHING;
-INSERT INTO users (id, username, password, email, role, enabled) VALUES (2, 'vet', '$2a$10$YourBCryptHashedPasswordHere2', 'vet@vethub.com', 'VET', true) ON CONFLICT DO NOTHING;
-INSERT INTO users (id, username, password, email, role, enabled) VALUES (3, 'owner', '$2a$10$YourBCryptHashedPasswordHere3', 'owner@vethub.com', 'OWNER', true) ON CONFLICT DO NOTHING;
+-- owner: password789
+INSERT INTO users (id, username, password, email, role, enabled) VALUES (1, 'admin', '$2a$10$K08yfMtpFLjsPCP5Lh2IEeYfvV0bMTC.GHYvCgJ34ChC9iNm734cq', 'admin@vethub.com', 'ADMIN', true) ON CONFLICT DO NOTHING;
+INSERT INTO users (id, username, password, email, role, enabled) VALUES (2, 'vet', '$2a$10$qVqWchW3TceofFLAX9ia0eY7L1Ht1t/VU/uh1xpqgiwuUbg4v2Xs2', 'vet@vethub.com', 'VET', true) ON CONFLICT DO NOTHING;
+INSERT INTO users (id, username, password, email, role, enabled) VALUES (3, 'owner', '$2a$10$J52VjYZ2C7wUhy0zEluqfOG4qhwW1hS9ooJ64LI1RZpmBVdaTGnLy', 'owner@vethub.com', 'OWNER', true) ON CONFLICT DO NOTHING;
 
 -- Reset users sequence
 SELECT SETVAL('users_id_seq', 4);

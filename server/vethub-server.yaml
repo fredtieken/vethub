@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vethub-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vethub-server
+  template:
+    metadata:
+      labels:
+        app: vethub-server
+    spec:
+      containers:
+        - name: vethub-server
+          image: vethub-server:latest
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 5173
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: postgres
+            - name: DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/vethub_db
+            - name: DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: DATASOURCE_USERNAME
+            - name: DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: DATASOURCE_PASSWORD
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            failureThreshold: 12
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vethub-server
+spec:
+  selector:
+    app: vethub-server
+  ports:
+    - name: http
+      port: 5173
+      targetPort: http

@@ -69,7 +69,7 @@ The test file is organized into 5 main sections:
 ### Variables
 
 ```
-{{baseUrl}}    - Base URL (http://localhost:8080)
+{{baseUrl}}    - Base URL (http://localhost:5173)
 {{token}}      - JWT Bearer token (auto-populated after login)
 ```
 
@@ -80,7 +80,7 @@ Edit `http-client.env.json` to add more environments:
 ```json
 {
   "dev": {
-    "baseUrl": "http://localhost:8080",
+    "baseUrl": "http://localhost:5173",
     "username": "admin",
     "password": "password123",
     "token": ""

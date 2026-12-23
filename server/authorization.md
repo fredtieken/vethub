@@ -112,7 +112,7 @@ VetHub API uses **JWT (JSON Web Tokens)** with **Bearer token authentication** f
 ### 1️⃣ Login & Get Token
 
 ```bash
-curl -X POST http://localhost:8080/api/v1/auth/login \
+curl -X POST http://localhost:5173/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "username": "admin",
@@ -135,7 +135,7 @@ curl -X POST http://localhost:8080/api/v1/auth/login \
 Copy the token and add it to the `Authorization` header:
 
 ```bash
-curl -X GET http://localhost:8080/api/v1/vets \
+curl -X GET http://localhost:5173/api/v1/vets \
   -H "Authorization: Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJz..."
 ```
 
@@ -240,14 +240,14 @@ Authorization: Bearer <your-jwt-token>
 
 #### Get All Vets (Requires VET Role)
 ```bash
-curl -X GET http://localhost:8080/api/v1/vets \
+curl -X GET http://localhost:5173/api/v1/vets \
   -H "Authorization: Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9..." \
   -H "Content-Type: application/json"
 ```
 
 #### Create Pet (Requires OWNER or ADMIN Role)
 ```bash
-curl -X POST http://localhost:8080/api/v1/pets \
+curl -X POST http://localhost:5173/api/v1/pets \
   -H "Authorization: Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9..." \
   -H "Content-Type: application/json" \
   -d '{
@@ -260,7 +260,7 @@ curl -X POST http://localhost:8080/api/v1/pets \
 
 #### Schedule Vet Visit (Requires VET or ADMIN Role)
 ```bash
-curl -X POST http://localhost:8080/api/v1/visits \
+curl -X POST http://localhost:5173/api/v1/visits \
   -H "Authorization: Bearer eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9..." \
   -H "Content-Type: application/json" \
   -d '{
@@ -396,7 +396,7 @@ public class VetController {
 **Solution:**
 ```bash
 # Get a new token by logging in
-curl -X POST http://localhost:8080/api/v1/auth/login \
+curl -X POST http://localhost:5173/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username": "admin", "password": "password123"}'
 ```

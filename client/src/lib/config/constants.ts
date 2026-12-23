@@ -1,20 +1,17 @@
 /**
  * API Configuration
  * 
- * The backend runs on localhost:8080 during development.
- * In production, this could be configured via environment variable.
+ * The API is same-origin in production and proxied to localhost:5173 in development.
  */
-const baseUrl = import.meta.env.VITE_SERVER_BASE_URL || 'http://localhost:8080';
+const baseUrl =
+	import.meta.env.VITE_SERVER_BASE_URL ?? (import.meta.env.DEV ? 'http://localhost:5173' : '');
 export const SERVER_BASE_URL: string = `${baseUrl}/api`;
 
 /**
- * Demo API Credentials
- * 
- * For development, we use the Spring Security default user with a fixed password.
- * Configure these via environment variables for different environments.
+ * Authentication endpoint.
  */
-export const API_USERNAME = import.meta.env.VITE_API_USERNAME || 'user';
-export const API_PASSWORD = import.meta.env.VITE_API_PASSWORD || 'password';
+export const AUTH_LOGIN_URL =
+	import.meta.env.VITE_AUTH_LOGIN_URL || `${baseUrl}/api/v1/auth/login`;
 
 /**
  * Application metadata

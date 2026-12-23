@@ -57,7 +57,7 @@ public class WebSecurityConfig {
             accessManagement.requestMatchers(PUBLIC_ACTUATOR_PATH + WILDCARD_PART).permitAll();
             accessManagement.requestMatchers(PUBLIC_PATH + WILDCARD_PART).permitAll();
             accessManagement.requestMatchers(OPENAPI_PATH + WILDCARD_PART).permitAll();
-            accessManagement.requestMatchers("/api/v1/auth/**").permitAll();
+            accessManagement.requestMatchers("/v1/auth/**").permitAll();
             accessManagement.anyRequest().authenticated();
         });
 
